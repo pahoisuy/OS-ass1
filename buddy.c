@@ -7,8 +7,6 @@
 #include "riscv.h"
 #include "defs.h"
 
-// Prototype (khai báo) cho freerange_buddy
-void freerange_buddy(void *pa_start, void *pa_end);
 
 extern char end[]; // Ký hiệu cuối code kernel từ linker
 
