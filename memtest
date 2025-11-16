@@ -1,0 +1,28 @@
+set -e # Exit immediately if a command exits with a non-zero status.
+
+echo "=========================================="
+echo "    1. COMPILING AND TESTING memory_error.c"
+echo "    (EXPECT TO SEE ERROR REPORTS HERE)"
+echo "=========================================="
+echo "Compiling memory_error.c..."
+gcc -g -o memory_error memory_error.c
+
+echo "Running Valgrind on memory_error..."
+valgrind --leak-check=full --track-origins=yes --show-leak-kinds=all ./memory_error
+
+echo ""
+echo "=========================================="
+echo "    2. COMPILING AND TESTING memory_fixed.c"
+echo "    (EXPECT TO SEE 0 ERRORS HERE)"
+echo "=========================================="
+echo "Compiling memory_fixed.c..."
+gcc -g -o memory_fixed memory_fixed.c
+
+echo "Running Valgrind on memory_fixed..."
+valgrind --leak-check=full --track-origins=yes --show-leak-kinds=all ./memory_fixed
+
+echo ""
+echo "=========================================="
+echo "    TESTING COMPLETE"
+echo "=========================================="
+EOF
